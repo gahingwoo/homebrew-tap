@@ -1,9 +1,9 @@
 cask "roxora-imager" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.2.2"
-  sha256 arm:   "e6be417078bdc0b9fa2422706681066f08c131082765241f58d84d0cb4141102",
-         intel: "5b346c207a2db31ee044e1b7cae9d9823f8399b6a1a2ec589281abb99ee0422b"
+  version "0.2.3"
+  sha256 arm:   "ba03379acc10818b0ed6d12319fe0b60b8acaafb805340f2bd1cb839a12f8a55",
+         intel: "26e78fb26a81ffd850d3a5b61285c90504e5da684e1c75d198b676642eaed00f"
 
   url "https://github.com/roxora-os/imager/releases/download/v#{version}/roxora-imager-#{version}-macos-#{arch}.dmg"
   name "Roxora Imager"
