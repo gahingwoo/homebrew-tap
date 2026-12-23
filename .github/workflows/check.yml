@@ -1,0 +1,31 @@
+name: Check
+
+# On Linux: a Mac runner is not needed to see that a cask is well formed, that
+# its DMGs exist with these checksums, and that no release was forgotten.
+# Daily too, because a new release or a replaced file changes nothing here.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  casks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Here: python3 tests/check_casks.py --releases
+      - name: The casks and their releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tests/check_casks.py --releases
+      - name: brew style
+        if: success() || failure()
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew style Casks/*.rb
