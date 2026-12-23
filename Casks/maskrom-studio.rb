@@ -1,9 +1,9 @@
 cask "maskrom-studio" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.3.1"
-  sha256 arm:   "254c61af1c997c8d4d0e6369c44fd93382cae7ee13957f4b7b4cf34325c83b31",
-         intel: "679925d325c67c2287606c2d4c06d287d2ba64a32d5f08378d8b54f5c9a08494"
+  version "0.4.0"
+  sha256 arm:   "4974ad83f9ee1388d035cb19363c7c707571a34231331107c5fbf12e73222d46",
+         intel: "d81a32cde1b14583cb341df6d7b5914853ec76cb7e3b0c2a08e604e37c94fff7"
 
   url "https://github.com/gahingwoo/maskrom-studio/releases/download/v#{version}/maskrom-studio-#{version}-macos-#{arch}.dmg"
   name "Maskrom Studio"
@@ -15,7 +15,10 @@ cask "maskrom-studio" do
     strategy :github_latest
   end
 
-  conflicts_with cask: ["maskrom-studio@beta", "maskrom-studio@nightly"]
+  conflicts_with cask: [
+    "maskrom-studio@beta",
+    "maskrom-studio@nightly",
+  ]
   depends_on :macos
 
   app "Maskrom Studio.app"
