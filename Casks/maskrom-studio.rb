@@ -1,9 +1,9 @@
 cask "maskrom-studio" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.0"
-  sha256 arm:   "4974ad83f9ee1388d035cb19363c7c707571a34231331107c5fbf12e73222d46",
-         intel: "d81a32cde1b14583cb341df6d7b5914853ec76cb7e3b0c2a08e604e37c94fff7"
+  version "0.4.1"
+  sha256 arm:   "27fcbfbbd60abec0372332bf304f605fdbe37f1876200e8651930a8e1ba954c9",
+         intel: "e967b3414f388c032b158e4fbcbcbeac7ef66f7479c4cc1e26739b99109830eb"
 
   url "https://github.com/gahingwoo/maskrom-studio/releases/download/v#{version}/maskrom-studio-#{version}-macos-#{arch}.dmg"
   name "Maskrom Studio"
