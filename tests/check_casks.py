@@ -9,6 +9,7 @@ The casks are written by scripts/bump-cask.mjs of the apps' repositories, so
 a fault found here is usually fixed there, or this tap waits for the pull
 request of a release.
 """
+import datetime
 import json
 import os
 import re
@@ -90,7 +91,13 @@ def check_release(name, text):
     assets = {a['name']: a for a in release['assets']}
     for arch, dmg in (('arm', file.replace('#{arch}', 'arm64')), ('intel', file.replace('#{arch}', 'x86_64'))):
         if dmg not in assets:
-            bad(name, f'release {release["tag_name"]} of {repo} has no {dmg}')
+            what = f'release {release["tag_name"]} of {repo} has no {dmg}: brew install gets a 404'
+            # The DMGs of a "ci" build come later than the rest when no Mac runner is free. A day is too long.
+            built = datetime.datetime.fromisoformat(release['published_at'].replace('Z', '+00:00'))
+            if tag == 'ci' and datetime.datetime.now(datetime.timezone.utc) - built < datetime.timedelta(days=1):
+                print(f'note: {name}: {what} (the build is from {release["published_at"]}; a fault after 24 hours)')
+            else:
+                bad(name, what)
             continue
         want, have = first(rf'\b{arch}:\s+"([0-9a-f]{{64}})"', text), (assets[dmg].get('digest') or '')
         if version and have and have != f'sha256:{want}':
