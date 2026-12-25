@@ -1,9 +1,9 @@
 cask "maskrom-studio" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.1"
-  sha256 arm:   "27fcbfbbd60abec0372332bf304f605fdbe37f1876200e8651930a8e1ba954c9",
-         intel: "e967b3414f388c032b158e4fbcbcbeac7ef66f7479c4cc1e26739b99109830eb"
+  version "0.5.0"
+  sha256 arm:   "4aff176e387bb528e933d6aaad46c08abf4706c68cdcd062903a2beca54963ec",
+         intel: "cb0163ab844ec4b9a079e520f8b550e5dba29f1640830ad6ac000238d80aac53"
 
   url "https://github.com/gahingwoo/maskrom-studio/releases/download/v#{version}/maskrom-studio-#{version}-macos-#{arch}.dmg"
   name "Maskrom Studio"
@@ -22,6 +22,7 @@ cask "maskrom-studio" do
   depends_on :macos
 
   app "Maskrom Studio.app"
+  binary "#{appdir}/Maskrom Studio.app/Contents/Resources/bin/maskrom-studio"
 
   # The app isn't notarized yet; without this the first launch is blocked.
   postflight_steps do
